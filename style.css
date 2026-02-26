@@ -1,0 +1,135 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.container {
+  text-align: center;
+  max-width: 300px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 5px;
+  margin: 20px auto;
+}
+
+.cell {
+  background: white;
+  border: 1px solid #ccc;
+  font-size: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cell:hover {
+  background: #eee;
+}
+
+#status {
+  min-height: 24px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+#reset {
+  padding: 6px 16px;
+}
+
+.cell.win {
+  background: #c8f7c5;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 40px 24px 30px;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+  width: 340px;
+  max-width: 90vw;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid #eee;
+}
+
+.modal-content h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #333;
+}
+
+.nickname-inputs {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+  justify-content: center;
+  width: 100%;
+}
+
+.nickname-inputs input {
+  flex: 1;
+  max-width: 140px;
+  padding: 14px 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.2s;
+  background: #fafbfc;
+  box-sizing: border-box;
+}
+
+.nickname-inputs input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.1);
+}
+
+#startGameBtn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#startGameBtn:hover {
+  background: linear-gradient(135deg, #45a049, #3d8b40);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(76,175,80,0.3);
+}
+
+#score {
+  font-weight: 600;
+  margin: 8px 0;
+}
